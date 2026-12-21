@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakery Delights — Warm. Fresh. Irresistible.</title>
+  <meta name="description"
+    content="Bakery Delights — exceptional baked goods since 2020. Family-owned bakery in Maadi, Cairo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --fg: #2a1a0f;
+      --muted: #8a7563;
+      --card: #ffffff;
+      --primary: #6b3a1f;
+      --primary-fg: #fff7ee;
+      --accent: #d4923f;
+      --accent-fg: #2a1a0f;
+      --secondary: #f3e7d6;
+      --border: #ead9c1;
+      --shadow-soft: 0 8px 24px -10px rgba(107, 58, 31, 0.18);
+      --shadow-warm: 0 18px 40px -16px rgba(212, 146, 63, 0.45);
+      --gradient-warm: linear-gradient(135deg, #d4923f, #b86c2c);
+      --gradient-hero: linear-gradient(180deg, rgba(42, 26, 15, 0.55), rgba(42, 26, 15, 0.85));
+      --font-display: "Playfair Display", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideRight {
+      from {
+        transform: translateX(100%);
+      }
+
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes zoomOut {
+      from {
+        transform: scale(1.15);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.7s ease-out backwards;
+    }
+
+    .scale-in {
+      animation: scaleIn 0.4s ease-out backwards;
+    }
+
+    /* Nav */
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      color: var(--primary-fg);
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 32px;
+      font-size: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .cart-btn {
+      position: relative;
+      background: var(--accent);
+      color: var(--accent-fg);
+      padding: 8px 20px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s;
+    }
+
+    .cart-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 92vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: zoomOut 18s ease-out infinite alternate;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-hero);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--primary-fg);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 7vw, 80px);
+      line-height: 1.1;
+      max-width: 700px;
+    }
+
+    .hero p {
+      margin-top: 24px;
+      max-width: 500px;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .hero-buttons {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      background: var(--gradient-warm);
+      color: var(--accent-fg);
+      padding: 12px 28px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-warm);
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 247, 238, 0.4);
+      color: var(--primary-fg);
+      padding: 12px 28px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 247, 238, 0.1);
+    }
+
+    /* Sections */
+    section {
+      scroll-margin-top: 80px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-head .eyebrow {
+      color: var(--accent);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 48px);
+      margin-top: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .menu {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 24px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 32px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.5s, box-shadow 0.5s;
+      text-align: left;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .card-img {
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s;
+    }
+
+    .card:hover .card-img img {
+      transform: scale(1.1);
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .card-head h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+    }
+
+    .price {
+      background: rgba(212, 146, 63, 0.2);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .view-link {
+      color: var(--primary);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 16px;
+      display: inline-block;
+    }
+
+    .card:hover .view-link {
+      text-decoration: underline;
+    }
+
+    .about {
+      background: var(--secondary);
+      padding: 96px 0;
+    }
+
+    .about-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      gap: 48px;
+      grid-template-columns: 1fr;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .about-img {
+      aspect-ratio: 4/5;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-warm);
+      transition: transform 0.3s;
+    }
+
+    .about-img:hover {
+      transform: scale(1.02);
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 48px);
+      margin-top: 12px;
+    }
+
+    .about p {
+      margin-top: 24px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .about .eyebrow {
+      color: var(--primary);
+    }
+
+    .contact {
+      background: var(--gradient-warm);
+      padding: 96px 0;
+      color: var(--primary-fg);
+      text-align: center;
+    }
+
+    .contact-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .contact h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 48px);
+    }
+
+    .contact>.contact-inner>p {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-top: 16px;
+    }
+
+    .contact-grid {
+      margin-top: 40px;
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+
+    @media (min-width: 640px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .contact-card {
+      background: rgba(253, 248, 243, 0.15);
+      padding: 24px;
+      border-radius: 16px;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .contact-card .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+    }
+
+    .contact-card .val {
+      margin-top: 8px;
+      font-size: 16px;
+      word-break: break-word;
+    }
+
+    footer {
+      background: var(--fg);
+      color: rgba(253, 248, 243, 0.7);
+      padding: 32px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* Floating cart */
+    .float-cart {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 30;
+      background: var(--gradient-warm);
+      color: var(--accent-fg);
+      padding: 12px 20px;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(42, 26, 15, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-warm);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-img {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: rgba(253, 248, 243, 0.85);
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+
+    .close-btn:hover {
+      background: var(--card);
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-body h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+    }
+
+    .ingredients-label {
+      margin-top: 24px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+
+    .ingredients {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .ingredients li {
+      background: var(--secondary);
+      color: var(--fg);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .add-btn {
+      margin-top: 24px;
+      width: 100%;
+      background: var(--gradient-warm);
+      color: var(--accent-fg);
+      padding: 12px;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: var(--shadow-warm);
+      transition: transform 0.2s;
+    }
+
+    .add-btn:hover {
+      transform: scale(1.02);
+    }
+
+    /* Cart drawer */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+    }
+
+    .drawer-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(42, 26, 15, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .drawer-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      animation: slideRight 0.35s ease-out;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 24px;
+    }
+
+    .empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty .emoji {
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+
+    .cart-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      background: rgba(243, 231, 214, 0.5);
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .cart-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .cart-item-body {
+      flex: 1;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .cart-item-row .name {
+      font-weight: 500;
+    }
+
+    .cart-item-row .sub {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .qty {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty button {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--bg);
+      transition: background 0.2s;
+    }
+
+    .qty button:hover {
+      background: var(--secondary);
+    }
+
+    .qty span {
+      width: 24px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+    }
+
+    .total-row .lbl {
+      color: var(--muted);
+    }
+
+    .total-row .amt {
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-warm);
+      max-width: 360px;
+      animation: scaleIn 0.3s ease-out;
+    }
+
+    .toast .t-title {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .toast .t-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+
+  <script>
+    const products = [
+      { id: "classic-croissant", name: "Classic Croissant", desc: "Flaky, buttery layers baked golden.", img: "classic-croissant.jpeg", price: 65, ingredients: ["Butter", "Flour", "Milk", "Yeast", "Sugar", "Salt"] },
+      { id: "chocolate-danish", name: "Chocolate Danish", desc: "Crisp puff pastry with rich ganache.", img: "chocolate-danish.jpeg", price: 75, ingredients: ["Puff pastry", "Chocolate ganache", "Almonds", "Egg wash"] },
+      { id: "rustic-sourdough", name: "Rustic Sourdough", desc: "Slow-fermented, crackling crust.", img: "rustic-sourdough.jpeg", price: 70, ingredients: ["Sourdough starter", "Bread flour", "Water", "Sea salt"] },
+      { id: "almond-croissant", name: "Almond Croissant", desc: "Twice-baked with almond cream.", img: "almond-croissant.jpeg", price: 80, ingredients: ["Croissant dough", "Almond cream", "Sliced almonds", "Powdered sugar"] },
+      { id: "pain-au-chocolat", name: "Pain au Chocolat", desc: "Dark chocolate in flaky layers.", img: "pain-au-chocolat.jpeg", price: 85, ingredients: ["Puff pastry", "Dark chocolate", "Butter", "Egg"] },
+      { id: "blueberry-muffin", name: "Blueberry Muffin", desc: "Bursting with juicy blueberries.", img: "blueberry-muffin.jpeg", price: 95, ingredients: ["Flour", "Blueberries", "Sugar", "Butter", "Eggs", "Baking powder"] },
+      { id: "cinnamon-roll", name: "Cinnamon Roll", desc: "Warm spice & cream cheese icing.", img: "cinnamon-roll.jpeg", price: 75, ingredients: ["Dough", "Cinnamon filling", "Cream cheese icing", "Butter"] },
+      { id: "brioche-bun", name: "Brioche Bun", desc: "Soft, rich and golden.", img: "brioche-bun.jpeg", price: 70, ingredients: ["Enriched dough", "Eggs", "Butter", "Milk", "Sugar"] },
+      { id: "apple-turnover", name: "Apple Turnover", desc: "Spiced apples in flaky pastry.", img: "apple-turnover.jpeg", price: 65, ingredients: ["Puff pastry", "Apple filling", "Cinnamon", "Sugar glaze"] },
+      { id: "eclair", name: "Éclair", desc: "Choux filled with vanilla cream.", img: "eclair.jpeg", price: 90, ingredients: ["Choux pastry", "Vanilla pastry cream", "Chocolate ganache"] },
+      { id: "baguette", name: "Baguette", desc: "Crisp crust, airy crumb.", img: "baguette.jpeg", price: 85, ingredients: ["Bread flour", "Water", "Yeast", "Salt"] },
+      { id: "lemon-tart", name: "Lemon Tart", desc: "Zesty curd under toasted meringue.", img: "lemon-tart.jpeg", price: 80, ingredients: ["Shortcrust pastry", "Lemon curd", "Meringue"] },
+    ];
+
+    const state = { cart: {}, selected: null, cartOpen: false };
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function cartCount() { return Object.values(state.cart).reduce((a, b) => a + b, 0); }
+    function cartItems() { return Object.entries(state.cart).map(([id, qty]) => ({ product: products.find(p => p.id === id), qty })); }
+    function cartTotal() { return cartItems().reduce((s, { product, qty }) => s + product.price * qty, 0); }
+
+    function addToCart(id) { state.cart[id] = (state.cart[id] || 0) + 1; render(); }
+    function removeOne(id) {
+      if (!state.cart[id]) return;
+      state.cart[id] -= 1;
+      if (state.cart[id] <= 0) delete state.cart[id];
+      render();
+    }
+
+    function showToast(title, desc) {
+      const t = document.createElement("div");
+      t.className = "toast";
+      t.innerHTML = `<div class="t-title">${escapeHtml(title)}</div><div class="t-desc">${escapeHtml(desc)}</div>`;
+      document.body.appendChild(t);
+      setTimeout(() => { t.style.transition = "opacity 0.4s"; t.style.opacity = "0"; setTimeout(() => t.remove(), 400); }, 3500);
+    }
+
+    function checkout() {
+      const total = cartTotal();
+      showToast("Order placed!", `Thank you! Your total was ${total} EGP.`);
+      state.cart = {};
+      state.cartOpen = false;
+      render();
+    }
+
+    function render() {
+      document.body.style.overflow = (state.selected || state.cartOpen) ? "hidden" : "";
+      const count = cartCount();
+      const total = cartTotal();
+
+      $("#app").innerHTML = `
+    <header class="fade-in">
+      <nav>
+        <a href="#" class="brand">Bakery Delights</a>
+        <div class="nav-links">
+          <a href="#menu">Menu</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="cart-btn" onclick="state.cartOpen=true; render();">
+          Cart ${count > 0 ? `<span class="cart-badge">${count}</span>` : ""}
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <img class="hero-img" src="bakery-hero.jpg" alt="Freshly baked bread and pastries" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="fade-in" style="animation-delay:0.15s">Bakery Delights</h1>
+        <p class="fade-in" style="animation-delay:0.3s">Warm. Fresh. Irresistible — straight from our oven to your heart!</p>
+        <div class="hero-buttons fade-in" style="animation-delay:0.45s">
+          <a href="#menu" class="btn-primary">Explore the Menu</a>
+          <a href="#contact" class="btn-outline">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <div class="section-head">
+        <p class="eyebrow">Our Selection</p>
+        <h2>Fresh from the oven</h2>
+      </div>
+      <div class="grid">
+        ${products.map((p, i) => `
+          <button class="card fade-in" style="animation-delay:${i * 60}ms" onclick='state.selected=${JSON.stringify(p.id)}; render();'>
+            <div class="card-img"><img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy" /></div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>${escapeHtml(p.name)}</h3>
+                <span class="price">${p.price} EGP</span>
+              </div>
+              <p class="desc">${escapeHtml(p.desc)}</p>
+              <span class="view-link">View ingredients →</span>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow">About Us</p>
+          <h2>Crafted with passion since 2020</h2>
+          <p>Bakery Delights has been offering exceptional baked goods since 2020. Our family-owned bakery specializes in traditional recipes using only the finest ingredients. Every loaf of bread, pastry, and dessert is crafted with passion and precision, ensuring unmatched quality and flavor in every bite.</p>
+        </div>
+        <div class="about-img"><img src="bread.jpg" alt="Artisan sourdough" /></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="contact-inner">
+        <h2>Get In Touch</h2>
+        <p>We'd love to bake for you.</p>
+        <div class="contact-grid">
+          <div class="contact-card"><div class="label">Location</div><div class="val">5 Street 9,<br/>Maadi, Cairo</div></div>
+          <div class="contact-card"><div class="label">Phone</div><div class="val">+20 1211856746</div></div>
+          <div class="contact-card"><div class="label">Email</div><div class="val">BakeryDelights@gmail.com</div></div>
+          <div class="contact-card"><div class="label">Hours</div><div class="val">Sat–Thu: 6AM–8PM<br/>Friday: 8AM–8PM</div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© ${new Date().getFullYear()} Bakery Delights · Baked fresh in Maadi, Cairo</footer>
+
+    ${count > 0 && !state.cartOpen ? `<button class="float-cart scale-in" onclick="state.cartOpen=true; render();">🛒 ${count} · ${total} EGP</button>` : ""}
+
+    ${state.selected ? renderModal() : ""}
+    ${state.cartOpen ? renderDrawer() : ""}
+  `;
+    }
+
+    function renderModal() {
+      const p = products.find(x => x.id === state.selected);
+      if (!p) return "";
+      return `
+    <div class="modal-overlay fade-in" onclick="state.selected=null; render();">
+      <div class="modal-bg"></div>
+      <div class="modal scale-in" onclick="event.stopPropagation()">
+        <div class="modal-img">
+          <img src="${p.img}" alt="${escapeHtml(p.name)}" />
+          <button class="close-btn" onclick="state.selected=null; render();">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="card-head">
+            <h3>${escapeHtml(p.name)}</h3>
+            <span class="price">${p.price} EGP</span>
+          </div>
+          <p class="desc">${escapeHtml(p.desc)}</p>
+          <h4 class="ingredients-label">Ingredients</h4>
+          <ul class="ingredients">
+            ${p.ingredients.map((ing, i) => `<li class="fade-in" style="animation-delay:${i * 50}ms">· ${escapeHtml(ing)}</li>`).join("")}
+          </ul>
+          <button class="add-btn" onclick='addToCart(${JSON.stringify(p.id)}); state.selected=null; state.cartOpen=true; render();'>
+            Add to basket · ${p.price} EGP
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+    }
+
+    function renderDrawer() {
+      const items = cartItems();
+      const total = cartTotal();
+      return `
+    <div class="drawer">
+      <div class="drawer-bg fade-in" onclick="state.cartOpen=false; render();"></div>
+      <aside class="drawer-panel">
+        <div class="drawer-head">
+          <h3>Your basket</h3>
+          <button class="close-btn" style="position:static; background:var(--secondary)" onclick="state.cartOpen=false; render();">✕</button>
+        </div>
+        <div class="drawer-body">
+          ${items.length === 0 ? `
+            <div class="empty">
+              <div class="emoji">🥐</div>
+              <p>Your basket is empty.</p>
+              <button class="btn-primary" style="margin-top:24px" onclick="state.cartOpen=false; render();">Browse the menu</button>
+            </div>
+          ` : `
+            <ul class="cart-list">
+              ${items.map(({ product, qty }) => `
+                <li class="cart-item fade-in">
+                  <img src="${product.img}" alt="${escapeHtml(product.name)}" />
+                  <div class="cart-item-body">
+                    <div class="cart-item-row">
+                      <span class="name">${escapeHtml(product.name)}</span>
+                      <span class="sub">${product.price * qty} EGP</span>
+                    </div>
+                    <div class="qty">
+                      <button onclick='removeOne(${JSON.stringify(product.id)})'>−</button>
+                      <span>${qty}</span>
+                      <button onclick='addToCart(${JSON.stringify(product.id)})'>+</button>
+                    </div>
+                  </div>
+                </li>
+              `).join("")}
+            </ul>
+          `}
+        </div>
+        ${items.length > 0 ? `
+          <div class="drawer-foot">
+            <div class="total-row"><span class="lbl">Total</span><span class="amt">${total} EGP</span></div>
+            <button class="btn-primary" style="width:100%" onclick="checkout()">Checkout · ${total} EGP</button>
+          </div>
+        ` : ""}
+      </aside>
+    </div>
+  `;
+    }
+
+    render();
+  </script>
+</body>
+
+</html>
